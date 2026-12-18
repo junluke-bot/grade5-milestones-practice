@@ -1,0 +1,7 @@
+# Only the practice site is published. Keep source captures and tools local.
+*.pdf
+*.docx
+~$*
+*.py
+drc_*/
+__pycache__/
