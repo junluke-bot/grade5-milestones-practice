@@ -5,3 +5,7 @@
 *.py
 drc_*/
 __pycache__/
+# Commercial workbook items: personal study only, never publish
+workbook_*.js
+img/wonders/
+img/wonders.zip

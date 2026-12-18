@@ -192,6 +192,8 @@ img.fig{background:#fff;border-radius:8px;padding:6px}
 <script src="questions.js"></script>
 <script src="drc_math.js"></script>
 <script src="drc_ela.js"></script>
+<!-- Optional local-only file (not in the public repo). If it is missing, the page still works. -->
+<script src="workbook_ela.js" onerror="this.remove()"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -293,7 +295,7 @@ function renderQ() {
   let h = '';
   const p = q.passage && PASSAGES[q.passage];
   if (p) h += `<aside class="passage"><div class="kind">${p.kind}</div><h3>${p.title}</h3>${p.text}</aside>`;
-  h += `<div class="qcard"><div class="meta"><span class="tag" style="background:${SUBJ[q.subj].c};color:#fff">${SUBJ[q.subj].name}</span><span class="tag">${esc(q.topic)}</span>${q.src ? '<span class="tag off">Official sample</span>' : ''}${q.type === 'ms' ? '<span class="tag">Select all that apply</span>' : ''}</div>`;
+  h += `<div class="qcard"><div class="meta"><span class="tag" style="background:${SUBJ[q.subj].c};color:#fff">${SUBJ[q.subj].name}</span><span class="tag">${esc(q.topic)}</span>${q.src === 'MH' ? '<span class="tag off">Workbook</span>' : q.src ? '<span class="tag off">Official sample</span>' : ''}${q.type === 'ms' ? '<span class="tag">Select all that apply</span>' : ''}</div>`;
   h += `<div class="qtext">${q.q}</div>`;
   if (q.type === 'num') {
     h += `<input class="numin" id="numIn" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Type your answer" value="${esc(r ?? '')}" ${done ? 'disabled' : ''}>`;
